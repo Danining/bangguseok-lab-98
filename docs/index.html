@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>방구석랩 98 Pro — B급 감성 무제한 신스 DAW</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="daw-window">
+    <!-- Win98 Style Title Bar -->
+    <header class="win98-titlebar">
+      <div class="titlebar-left">
+        <span class="titlebar-icon">🎛️</span>
+        <span class="titlebar-text">방구석랩 98 Pro v0.99b [정품인증 안됨] —</span>
+        <input id="song-title-input" class="song-title-input" type="text" value="방구석 뽕짝 디스코" aria-label="곡 제목" />
+      </div>
+      <div class="titlebar-right">
+        <button id="btn-crt" class="win-btn win-btn-sm" title="레트로 CRT 스캔라인 효과">📺 CRT</button>
+        <button id="btn-help" class="win-btn win-btn-sm" title="단축키 및 사용법">❓ 사용법</button>
+        <span class="win-fake-btns" aria-hidden="true"><span>_</span><span>□</span><span>✕</span></span>
+      </div>
+    </header>
+
+    <!-- B-Grade Retro Marquee Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-track">
+        <span>🔥 외부 음원 파일 0개! 100% 실시간 생(生) 신디사이저 가동 중 • 🎹 피아노 🥁 드럼 🎼 코드 🎸 기타 풀장착 • ∞ 노래 길이 무제한 (램 터질 때까지 마디 추가 가능!) • ⌨️ 키보드 A~K로 피아노 즉흥 연주 가능 • 💿 완성곡 WAV 추출 지원! 🔥</span>
+      </div>
+    </div>
+
+    <!-- Top Transport & Studio Control Bar -->
+    <section class="transport-bar">
+      <div class="transport-group">
+        <button id="btn-rewind" class="win-btn transport-btn" title="처음으로 (Home)">|◀</button>
+        <button id="btn-play" class="win-btn transport-btn btn-play" title="재생 / 일시정지 (Space)">▶ 재생</button>
+        <button id="btn-stop" class="win-btn transport-btn btn-stop" title="정지">■ 정지</button>
+        <button id="btn-loop" class="win-btn transport-btn" title="구간 반복 켜기/끄기">🔁 루프</button>
+        <div class="loop-range-box" title="루프 시작~끝 마디">
+          <input id="loop-start" type="number" min="1" value="1" aria-label="루프 시작 마디" />
+          <span>~</span>
+          <input id="loop-end" type="number" min="1" value="8" aria-label="루프 끝 마디" />
+        </div>
+        <button id="btn-metronome" class="win-btn transport-btn" title="메트로놈 켜기/끄기">🔔 띡딱</button>
+      </div>
+
+      <!-- Retro LCD Time & BPM Display -->
+      <div class="lcd-panel">
+        <div class="lcd-readout">
+          <div id="lcd-pos" class="lcd-main">BAR 001 : 1 : 1</div>
+          <div id="lcd-time" class="lcd-sub">00:00.0 | 총 8마디 (∞)</div>
+        </div>
+        <div class="bpm-box">
+          <label for="bpm-input">BPM</label>
+          <button id="btn-bpm-down" class="win-btn win-btn-xs">-</button>
+          <input id="bpm-input" type="number" min="40" max="240" value="126" />
+          <button id="btn-bpm-up" class="win-btn win-btn-xs">+</button>
+          <button id="btn-tap" class="win-btn win-btn-xs" title="박자에 맞춰 클릭">TAP</button>
+        </div>
+      </div>
+
+      <!-- Live Visualizer & Dancing B-grade Mascot -->
+      <div class="viz-box">
+        <div id="mascot" class="mascot" title="박자에 맞춰 춤추는 방구석 프로듀서">🕺</div>
+        <canvas id="visualizer" width="150" height="44"></canvas>
+      </div>
+
+      <!-- Master Volume & Project Actions -->
+      <div class="transport-group right-tools">
+        <div class="master-vol-box">
+          <span>🔊</span>
+          <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="마스터 볼륨" />
+        </div>
+        <select id="demo-select" class="win-select" aria-label="데모곡 선택">
+          <option value="ppong_disco">🕺 데모: 방구석 뽕짝 디스코</option>
+          <option value="dawn_rock">🎸 데모: 새벽 3시 록발라드</option>
+          <option value="arcade_run">⚡ 데모: 8비트 오락실 질주</option>
+          <option value="blank">🧹 새 도화지 (빈 프로젝트)</option>
+        </select>
+        <button id="btn-auto-compose" class="win-btn btn-neon-pink" title="아무거나 일단 자동 작곡">🎲 자동작곡</button>
+        <button id="btn-quick-save" class="win-btn" title="브라우저에 즉시 임시 저장">📌 퀵저장</button>
+        <button id="btn-quick-load" class="win-btn" title="브라우저 임시 저장본 불러오기">♻️ 퀵복원</button>
+        <button id="btn-save-json" class="win-btn" title="프로젝트 파일(.json)로 내 컴퓨터에 저장">💾 파일저장</button>
+        <button id="btn-load-json" class="win-btn" title="저장한 프로젝트 파일(.json) 불러오기">📂 불러오기</button>
+        <input id="file-load-input" type="file" accept=".json,application/json" hidden />
+        <button id="btn-export-wav" class="win-btn btn-neon-green" title="실시간 합성 후 WAV 음악 파일 다운로드">💿 음악파일(WAV)</button>
+      </div>
+    </section>
+
+    <!-- Unlimited Length & Clip Toolbar -->
+    <section class="length-toolbar">
+      <div class="toolbar-left">
+        <span class="badge-infinite">∞ 무제한 길이 엔진</span>
+        <span id="total-bars-badge" class="badge-count">현재 8마디</span>
+        <button id="btn-add-4-bars" class="win-btn win-btn-sm">+4 마디 추가</button>
+        <button id="btn-add-16-bars" class="win-btn win-btn-sm">+16 마디 추가</button>
+        <button id="btn-auto-extend" class="win-btn win-btn-sm active" title="재생/편집 시 끝에 닿으면 자동으로 마디가 무한 확장됩니다">⚡ 자동확장: ON</button>
+        <div class="jump-box">
+          <label for="jump-bar-input">이동:</label>
+          <input id="jump-bar-input" type="number" min="1" value="1" />
+          <button id="btn-jump-bar" class="win-btn win-btn-xs">GO</button>
+        </div>
+        <div class="zoom-box">
+          <span>줌:</span>
+          <button id="btn-zoom-out" class="win-btn win-btn-xs">-</button>
+          <button id="btn-zoom-in" class="win-btn win-btn-xs">+</button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <span id="selected-bar-label" class="badge-selected">편집 중: 1마디</span>
+        <button id="btn-prev-bar" class="win-btn win-btn-sm" title="이전 마디">◀ 이전</button>
+        <button id="btn-next-bar" class="win-btn win-btn-sm" title="다음 마디 (끝이면 자동확장)">다음 ▶</button>
+        <button id="btn-copy-next" class="win-btn win-btn-sm" title="현재 트랙의 이 마디를 다음 마디로 복사">📋 다음마디 복사</button>
+        <button id="btn-fill-all" class="win-btn win-btn-sm" title="현재 트랙의 이 마디 패턴을 모든 마디에 복제">🔁 전체마디 채우기</button>
+        <button id="btn-clear-bar" class="win-btn win-btn-sm btn-danger" title="현재 마디 비우기">🗑 마디 비우기</button>
+      </div>
+    </section>
+
+    <!-- Middle: BandLab-Style Multi-Track Arrangement Timeline -->
+    <main class="arrangement-area">
+      <!-- Left: Track Headers -->
+      <aside class="track-headers-col">
+        <div class="track-headers-top">
+          <span>트랙 믹서</span>
+          <div class="add-track-wrap">
+            <select id="add-track-type" class="win-select win-select-xs" aria-label="추가할 악기 선택">
+              <option value="piano">🎹 피아노</option>
+              <option value="drum">🥁 드럼</option>
+              <option value="chord">🎼 코드</option>
+              <option value="guitar">🎸 기타</option>
+            </select>
+            <button id="btn-add-track" class="win-btn win-btn-xs">+트랙</button>
+          </div>
+        </div>
+        <div id="track-headers-list" class="track-headers-list"></div>
+      </aside>
+
+      <!-- Right: Scrollable Unlimited Timeline -->
+      <section id="timeline-scroll" class="timeline-scroll">
+        <div id="timeline-canvas" class="timeline-canvas">
+          <div id="timeline-ruler" class="timeline-ruler"></div>
+          <div id="timeline-lanes" class="timeline-lanes"></div>
+          <div id="playhead" class="playhead"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom: Interactive 4-Instrument Studio Editor -->
+    <section class="editor-dock">
+      <div class="editor-tabs-bar">
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-type="piano">🎹 피아노 롤</button>
+          <button class="editor-tab" data-type="drum">🥁 드럼 머신</button>
+          <button class="editor-tab" data-type="chord">🎼 코드 진행</button>
+          <button class="editor-tab" data-type="guitar">🎸 기타 스튜디오</button>
+        </div>
+        <div class="editor-meta">
+          <span id="editor-track-info" class="editor-track-info">트랙: 🎹 노래방 신스 피아노 • 1마디</span>
+          <span class="kbd-hint">⌨️ 피아노 즉흥연주: A W S E D F T G Y H U J K</span>
+        </div>
+      </div>
+
+      <!-- 1. PIANO ROLL EDITOR -->
+      <div id="editor-piano" class="editor-body active">
+        <div class="editor-subbar">
+          <button id="piano-oct-down" class="win-btn win-btn-xs">키보드 옥타브 -</button>
+          <span id="piano-oct-label" class="sub-label">전체 7옥타브 (C1~B7) | 키보드: C4</span>
+          <button id="piano-oct-up" class="win-btn win-btn-xs">키보드 옥타브 +</button>
+          <span class="divider">|</span>
+          <span class="sub-label">음표 길이:</span>
+          <button class="win-btn win-btn-xs piano-len-btn" data-len="1">1/16</button>
+          <button class="win-btn win-btn-xs piano-len-btn active" data-len="2">1/8</button>
+          <button class="win-btn win-btn-xs piano-len-btn" data-len="4">1/4</button>
+          <button class="win-btn win-btn-xs piano-len-btn" data-len="8">1/2</button>
+          <span class="divider">|</span>
+          <button id="piano-demo-melody" class="win-btn win-btn-xs">✨ 랜덤 멜로디 채우기</button>
+          <span class="hint-text">칸 클릭: 음표 추가/삭제 • 건반 클릭: 미리듣기</span>
+        </div>
+        <div id="piano-roll-grid" class="piano-roll-grid"></div>
+      </div>
+
+      <!-- 2. DRUM MACHINE EDITOR -->
+      <div id="editor-drum" class="editor-body">
+        <div class="editor-subbar">
+          <span class="sub-label">원클릭 리듬 프리셋:</span>
+          <button class="win-btn win-btn-xs drum-preset-btn" data-preset="ppong">🕺 뽕짝 4비트</button>
+          <button class="win-btn win-btn-xs drum-preset-btn" data-preset="hiphop">🧢 힙합 붐뱁</button>
+          <button class="win-btn win-btn-xs drum-preset-btn" data-preset="rock">🤘 락 비트</button>
+          <button class="win-btn win-btn-xs drum-preset-btn" data-preset="random">🎲 랜덤 비트</button>
+          <span class="divider">|</span>
+          <span class="hint-text">패드 클릭: 소리 미리듣기 • 스텝 클릭: 약/강/끄기 순환</span>
+        </div>
+        <div id="drum-grid" class="drum-grid"></div>
+      </div>
+
+      <!-- 3. CHORD PROGRESSION EDITOR -->
+      <div id="editor-chord" class="editor-body">
+        <div class="editor-subbar">
+          <span class="sub-label">루트:</span>
+          <select id="chord-root-select" class="win-select win-select-xs"></select>
+          <span class="sub-label">코드:</span>
+          <select id="chord-type-select" class="win-select win-select-xs">
+            <option value="Maj">Maj (메이저)</option>
+            <option value="Min">Min (마이너)</option>
+            <option value="7">7 (도미넌트7)</option>
+            <option value="Maj7">Maj7 (감성)</option>
+            <option value="m7">m7 (세련)</option>
+            <option value="Sus4">Sus4</option>
+            <option value="Dim">Dim (긴장)</option>
+            <option value="5">5 (파워코드)</option>
+          </select>
+          <span class="sub-label">주법:</span>
+          <select id="chord-pattern-select" class="win-select win-select-xs">
+            <option value="sustain">🌊 길게 패드</option>
+            <option value="pulse">💓 4박 쿵짝</option>
+            <option value="offbeat">🕺 엇박 디스코</option>
+            <option value="arp">✨ 아르페지오</option>
+          </select>
+          <button id="btn-audition-chord" class="win-btn win-btn-xs">🔊 코드 미리듣기</button>
+          <span class="divider">|</span>
+          <span class="sub-label">국민 4마디 진행:</span>
+          <button class="win-btn win-btn-xs chord-prog-btn" data-prog="canon">캐논</button>
+          <button class="win-btn win-btn-xs chord-prog-btn" data-prog="kpop">K-POP 발라드</button>
+          <button class="win-btn win-btn-xs chord-prog-btn" data-prog="ppong">뽕짝 마이너</button>
+          <button class="win-btn win-btn-xs chord-prog-btn" data-prog="jazz">재즈 2-5-1</button>
+        </div>
+        <div id="chord-slots-wrap" class="chord-slots-wrap"></div>
+      </div>
+
+      <!-- 4. GUITAR STUDIO EDITOR -->
+      <div id="editor-guitar" class="editor-body">
+        <div class="editor-subbar">
+          <button id="guitar-mode-strum" class="win-btn win-btn-xs active">🎸 스트럼 코드 모드</button>
+          <button id="guitar-mode-tab" class="win-btn win-btn-xs">🎵 6줄 타브/리프 모드</button>
+          <span class="divider">|</span>
+          <div id="guitar-strum-controls" class="inline-controls">
+            <span class="sub-label">코드:</span>
+            <select id="guitar-chord-select" class="win-select win-select-xs"></select>
+            <span class="sub-label">주법:</span>
+            <select id="guitar-dir-select" class="win-select win-select-xs">
+              <option value="down">↓ 다운 스트럼</option>
+              <option value="up">↑ 업 스트럼</option>
+              <option value="mute">× 커팅 뮤트</option>
+            </select>
+            <button id="btn-guitar-strum-test" class="win-btn win-btn-xs">🔊 쳐보기</button>
+            <button id="btn-guitar-gogo" class="win-btn win-btn-xs">✨ 고고 리듬 채우기</button>
+          </div>
+          <div id="guitar-tab-controls" class="inline-controls hidden">
+            <span class="sub-label">선택 프렛:</span>
+            <span id="guitar-fret-badge" class="badge-fret">0 프렛 (개방현)</span>
+            <span class="hint-text">위 지판에서 프렛을 클릭해 고른 뒤, 아래 타브 칸에 찍으세요!</span>
+          </div>
+        </div>
+
+        <!-- Interactive 6-string Fretboard (always playable live!) -->
+        <div id="guitar-fretboard" class="guitar-fretboard"></div>
+
+        <!-- Strum 16-step sequencer OR 6-string TAB sequencer -->
+        <div id="guitar-strum-grid" class="guitar-strum-grid"></div>
+        <div id="guitar-tab-grid" class="guitar-tab-grid hidden"></div>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <footer class="win98-statusbar">
+      <div id="status-msg" class="status-cell status-grow">준비 완료! ▶ 재생 버튼을 눌러 방구석 뽕짝 디스코를 들어보세요.</div>
+      <div class="status-cell">신스 엔진: 100% 실시간 합성</div>
+      <div class="status-cell">외부 음원: 0 Byte</div>
+    </footer>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="win98-titlebar">
+        <span>❓ 방구석랩 98 Pro 초스피드 사용법</span>
+        <button id="btn-close-help" class="win-btn win-btn-xs">✕</button>
+      </div>
+      <div class="modal-content">
+        <ul>
+          <li><strong>▶ 재생 / 일시정지</strong>: 상단 버튼 또는 <code>Space</code> 키</li>
+          <li><strong>∞ 노래 길이 무제한</strong>: <code>+4 마디 추가</code> / <code>+16 마디 추가</code>를 원하는 만큼 누르거나, <strong>자동확장 ON</strong> 상태에서 끝까지 재생하면 끝없이 마디가 늘어납니다!</li>
+          <li><strong>멀티트랙 타임라인</strong>: 가운데 타임라인에서 원하는 트랙의 마디를 클릭하면 아래 에디터가 해당 악기(피아노/드럼/코드/기타)로 자동 전환됩니다.</li>
+          <li><strong>🎹 피아노 즉흥연주</strong>: 컴퓨터 키보드 <code>A W S E D F T G Y H U J K</code>로 실시간 연주 가능!</li>
+          <li><strong>🎸 기타 스튜디오</strong>: 스트럼 코드 모드와 6줄 타브/리프 모드를 동시에 레이어링할 수 있습니다. 위 지판을 누르면 바로 기타 소리가 납니다!</li>
+          <li><strong>💿 WAV 추출</strong>: 외부 서버 없이 브라우저에서 직접 합성해 <code>.wav</code> 음원 파일로 내려받습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio-engine.js"></script>
+  <script src="./presets.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
